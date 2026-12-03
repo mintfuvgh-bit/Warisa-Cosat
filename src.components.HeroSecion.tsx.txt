@@ -1,0 +1,90 @@
+import { ArrowDownRight } from 'lucide-react';
+import { ProductImage } from './ProductImage';
+
+interface HeroSectionProps {
+  onShopNow: () => void;
+  onViewOrders: () => void;
+  orderCount: number;
+}
+
+export function HeroSection({
+  onShopNow,
+  onViewOrders,
+  orderCount,
+}: HeroSectionProps) {
+  return (
+    <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-6 pb-8 border-b border-[#E8E5DF]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="lg:col-span-6 flex flex-col justify-center py-2 lg:py-4">
+          <p className="text-xs font-medium text-[#D94668] tracking-wide mb-3">
+            Warisa Coset · คอลเลกชันวัยรุ่นชาย-หญิง
+          </p>
+          <h1 className="font-[family-name:var(--font-display)] text-[clamp(2rem,3.4vw,3.1rem)] font-bold leading-[1.16] tracking-tight text-[#181715] [text-wrap:balance] max-w-xl">
+            เสื้อผ้าแฟชั่นวัยรุ่น ใส่ง่าย น่ารักทุกสไตล์ในร้านเดียว
+          </h1>
+          <p className="mt-4 text-[15px] sm:text-base text-[#57524D] leading-relaxed max-w-lg">
+            เลือกช้อปคาร์ดิแกน เดรส เสื้อยืด เชิ้ต และฮู้ดดี้ทรงสวย พร้อมภาพนายแบบนางแบบสวมใส่จริง หยิบใส่ตะกร้าและชำระเงินได้หลายช่องทางในไม่กี่ขั้นตอน
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={onShopNow}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#D94668] hover:bg-[#C33658] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>เลือกช้อปสินค้าเลย</span>
+              <ArrowDownRight className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={onViewOrders}
+              className="px-5 py-3 rounded-xl border border-[#DED9D0] bg-white hover:bg-[#F4F1EC] text-[#181715] text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              ติดตามคำสั่งซื้อ ({orderCount})
+            </button>
+          </div>
+
+          <div className="mt-6 pt-5 border-t border-[#E8E5DF] flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6B6661]">
+            <span>ส่งฟรีเมื่อซื้อครบ ฿1,000</span>
+            <span aria-hidden="true">·</span>
+            <span>รองรับ PromptPay / เงินสด / บัตร / ปลายทาง</span>
+            <span aria-hidden="true">·</span>
+            <span>เปลี่ยนไซส์ฟรีใน 7 วัน</span>
+          </div>
+        </div>
+
+        <div className="lg:col-span-6 grid grid-cols-2 gap-4">
+          <div className="relative rounded-2xl overflow-hidden bg-[#EFECE6] border border-[#E8E5DF] aspect-[4/3] lg:aspect-auto lg:h-full min-h-[220px]">
+            <ProductImage
+              src="/src/assets/images/women_babydoll_dress_1796285359137.jpg"
+              alt="นางแบบวัยรุ่นหญิง Warisa Coset"
+              fallbackLabel="คอลเลกชันวัยรุ่นหญิง"
+              className="w-full h-full object-cover object-top"
+            />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-4">
+              <p className="text-xs text-white/85">คอลเลกชันวัยรุ่นหญิง</p>
+              <p className="text-sm font-semibold text-white">
+                เดรส & คาร์ดิแกนพาสเทล
+              </p>
+            </div>
+          </div>
+
+          <div className="relative rounded-2xl overflow-hidden bg-[#EFECE6] border border-[#E8E5DF] aspect-[4/3] lg:aspect-auto lg:h-full min-h-[220px]">
+            <ProductImage
+              src="/src/assets/images/men_corduroy_overshirt_1796285362368.jpg"
+              alt="นายแบบวัยรุ่นชาย Warisa Coset"
+              fallbackLabel="คอลเลกชันวัยรุ่นชาย"
+              className="w-full h-full object-cover object-top"
+            />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-4">
+              <p className="text-xs text-white/85">คอลเลกชันวัยรุ่นชาย</p>
+              <p className="text-sm font-semibold text-white">
+                โอเวอร์เชิ้ต & สตรีทแวร์
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

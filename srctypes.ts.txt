@@ -1,0 +1,77 @@
+export type GenderGroup = 'all' | 'women' | 'men';
+
+export type ProductCategory =
+  | 'all'
+  | 'tops'
+  | 'outerwear'
+  | 'dresses'
+  | 'hoodies';
+
+export type ClothingSize = 'S' | 'M' | 'L' | 'XL';
+
+export interface ProductColor {
+  name: string;
+  hex: string;
+}
+
+export interface Product {
+  id: string;
+  sku: string;
+  name: string;
+  thaiName: string;
+  gender: 'women' | 'men';
+  genderLabel: string;
+  category: Exclude<ProductCategory, 'all'>;
+  categoryLabel: string;
+  price: number;
+  image: string;
+  imageAlt: string;
+  description: string;
+  fabricNote: string;
+  sizes: ClothingSize[];
+  colors: ProductColor[];
+  stock: number;
+  highlight?: string;
+}
+
+export interface CartItem {
+  key: string;
+  productId: string;
+  sku: string;
+  name: string;
+  thaiName: string;
+  price: number;
+  image: string;
+  size: ClothingSize;
+  color: string;
+  quantity: number;
+}
+
+export type PaymentMethod = 'promptpay' | 'cash' | 'card' | 'transfer_cod';
+
+export type FulfillmentMethod = 'pickup' | 'delivery';
+
+export type OrderProcessingStep =
+  | 'received'
+  | 'packing'
+  | 'shipping'
+  | 'completed';
+
+export interface Order {
+  id: string;
+  createdAt: string;
+  items: CartItem[];
+  subtotal: number;
+  discount: number;
+  shippingFee: number;
+  total: number;
+  paymentMethod: PaymentMethod;
+  cashReceived?: number;
+  cashChange?: number;
+  fulfillmentMethod: FulfillmentMethod;
+  customerName: string;
+  customerPhone: string;
+  shippingAddress?: string;
+  note?: string;
+  status: OrderProcessingStep;
+}
